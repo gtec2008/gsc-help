@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>คู่มือ Backup SHARE — GSC Help</title>
+<style>
+:root{color-scheme:light;--ink:#172c3b;--muted:#526475;--border:#dce4e9;--accent:#08795a;--paper:#fff;--bg:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+main{max-width:850px;margin:0 auto;padding:28px 20px 56px}nav{margin:0 0 22px}nav a{color:#086b50;text-decoration:none;font-weight:700}nav a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #138261;outline-offset:4px}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.3;letter-spacing:-.025em;margin:0 0 8px}h2{font-size:22px;margin:0 0 14px;line-height:1.4}h3{font-size:18px;margin:0 0 5px;line-height:1.45}p{margin:0 0 12px}p:last-child{margin-bottom:0}.intro{color:var(--muted);margin-bottom:22px}.section{margin-top:24px}.panel,.method{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:20px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.method{border-top:4px solid var(--accent)}.method.vss{border-top-color:#2d6fba}.time{font-weight:750;color:#086648;margin-bottom:9px}.vss .time{color:#235b9c}.sequence{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:15px}.step{font-weight:650;padding:4px 8px;background:#f0f5f4;border-radius:6px;font-size:14px}.arrow{color:#687785;font-weight:700}.storage{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px}.storage .location{color:var(--muted);font-size:14px;margin-bottom:2px}.days{font-size:30px;font-weight:750;line-height:1.3;margin-bottom:6px;color:#0a674e}.line-status{padding:14px 16px;border-radius:10px;margin:0 0 12px;display:flex;gap:10px;align-items:flex-start}.healthy{background:#eaf6ef}.failed{background:#fff0f0}.dot{width:13px;height:13px;flex:0 0 13px;margin-top:6px;border-radius:50%;background:#159653}.failed .dot{background:#d73b42}.line-status strong{display:block;font-size:15px;line-height:1.6}.line-status p{margin:2px 0 0}.defs{margin:0}.defs div{padding:13px 0;border-top:1px solid var(--border)}.defs div:first-child{border-top:0;padding-top:0}.defs div:last-child{padding-bottom:0}.defs dt{font-weight:700;color:#234152}.defs dd{margin:3px 0 0;color:var(--muted)}.note{border-left:4px solid #2c6fad;background:#edf5fd;border-radius:0 10px 10px 0;padding:14px 16px;color:#24496a;margin-top:14px}.callout{border-left:4px solid #ad7812;background:#fff7e4;border-radius:0 10px 10px 0;padding:14px 16px;margin-top:14px;color:#6c4b13}ul{margin:0;padding-left:23px}li+li{margin-top:8px}.footer{color:var(--muted);font-size:13px;margin-top:24px}
+@media(max-width:560px){main{padding:22px 15px 40px}.pair{grid-template-columns:1fr}.panel,.method{padding:17px}.storage-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.storage{padding:13px}.days{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">← GSC Help / คู่มือทั้งหมด</a></nav>
+<header>
+<h1>คู่มืออ่านรายงาน Backup บน LINE</h1>
+<p class="intro">ฐานข้อมูล FindEndPromise (SHARE) — สำหรับสมาชิกกลุ่ม IT Monitoring</p>
+</header>
+
+<section class="section" aria-labelledby="work">
+<h2 id="work">ระบบสำรองทำงานอย่างไร?</h2>
+<div class="pair">
+<article class="method">
+<div class="time">เมื่อเปิดเครื่อง SHARE</div>
+<h3>PRIMARY — สำรองฐานข้อมูลโดยตรง</h3>
+<p>อ่านไฟล์ MDB ต้นฉบับอย่างปลอดภัย สำรองในเครื่องก่อน แล้วส่งสำเนาไป NAS</p>
+<div class="sequence" aria-label="สำรอง Local แล้ว NAS แล้วแจ้ง LINE">
+<span class="step">Local</span><span class="arrow" aria-hidden="true">→</span><span class="step">NAS</span><span class="arrow" aria-hidden="true">→</span><span class="step">LINE</span>
+</div>
+</article>
+<article class="method vss">
+<div class="time">ทุกวัน เวลา 12:30 น.</div>
+<h3>VSS — สำรองจาก Snapshot</h3>
+<p>สร้างภาพข้อมูล ณ เวลาหนึ่ง แล้วคัดลอกไฟล์จากภาพนั้น ผู้ใช้สามารถเปิด FindEndPromise ระหว่างการสำรองได้</p>
+<div class="sequence" aria-label="สร้าง Snapshot สำรอง Local แล้ว NAS">
+<span class="step">Snapshot</span><span class="arrow" aria-hidden="true">→</span><span class="step">Local</span><span class="arrow" aria-hidden="true">→</span><span class="step">NAS</span>
+</div>
+</article>
+</div>
+<div class="note">ระบบตรวจ SHA256 เพื่อยืนยันว่าไฟล์สำรองตรงกับข้อมูลต้นทาง และบันทึกผลแต่ละรอบ</div>
+</section>
+
+<section class="section" aria-labelledby="storage">
+<h2 id="storage">LOCAL และ NAS ต่างกันอย่างไร?</h2>
+<div class="pair storage-pair">
+<div class="storage"><div class="location">LOCAL · บน SHARE</div><div class="days">3 วัน</div><p>สำเนาบนเครื่อง SHARE</p></div>
+<div class="storage"><div class="location">NAS · แยกเครื่อง</div><div class="days">7 วัน</div><p>สำเนาในที่จัดเก็บอีกเครื่อง</p></div>
+</div>
+<p class="footer">เก็บตามวันปฏิทิน แยก PRIMARY และ VSS ไม่ได้จำกัดจำนวนไฟล์ไว้ที่ 3 หรือ 7 ไฟล์</p>
+</section>
+
+<section class="section" aria-labelledby="report">
+<h2 id="report">วิธีอ่านรายงาน LINE</h2>
+<div class="panel">
+<div class="line-status healthy"><span class="dot" aria-hidden="true"></span><div><strong>SYSTEM STATUS : HEALTHY</strong><p>PRIMARY Local และ NAS รอบเปิดเครื่องสำเร็จ</p></div></div>
+<div class="line-status failed"><span class="dot" aria-hidden="true"></span><div><strong>SYSTEM STATUS : FAILED</strong><p>PRIMARY มีปัญหา ให้ส่งรายงานแก่ผู้ดูแล IT</p></div></div>
+<dl class="defs">
+<div><dt>PRIMARY LOCAL / PRIMARY NAS</dt><dd>ผลสำรอง PRIMARY บน SHARE และ NAS</dd></div>
+<div><dt>NAS ATTEMPTS</dt><dd>จำนวนครั้งที่ลองส่งไฟล์ไป NAS จากสูงสุด 5 ครั้ง รอ 2 นาทีระหว่างครั้งที่ล้มเหลว</dd></div>
+<div><dt>ใหม่สุด / เก่าสุด</dt><dd>ชื่อและขนาดของไฟล์ล่าสุดและเก่าที่สุดในหมวดนั้น</dd></div>
+<div><dt>ทั้งหมด</dt><dd>จำนวนไฟล์สำรองที่ตรวจพบในหมวดนั้น</dd></div>
+<div><dt>VSS: SCHEDULED 12:30</dt><dd>ตั้งเวลา VSS รอบกลางวันไว้ ไม่ใช่ผลยืนยันว่ารอบนั้นสำเร็จแล้ว</dd></div>
+</dl>
+</div>
+<div class="note"><strong>LINE แจ้งหนึ่งครั้งเมื่อเปิด SHARE</strong><br>รายงานผล PRIMARY หลังทราบผล NAS สุดท้าย และแสดงไฟล์ VSS ที่มี ณ เวลานั้น ไม่ส่ง LINE เพิ่มเมื่อ VSS รอบกลางวันเสร็จ ผู้ดูแล IT ตรวจผลรอบ VSS แยกต่างหาก</div>
+</section>
+
+<section class="section" aria-labelledby="problems">
+<h2 id="problems">เมื่อพบปัญหา ควรทำอย่างไร?</h2>
+<div class="panel"><ul>
+<li>ถ้า NAS ยังไม่พร้อม ระบบจะลองใหม่สูงสุด 5 ครั้ง และเก็บสำเนา Local ไว้หากส่งไป NAS ไม่สำเร็จ</li>
+<li>ถ้ารายงานเป็นสีแดง หรือไม่มีรายงานหลังเปิด SHARE และรอ NAS พร้อมแล้ว ให้แจ้งผู้ดูแล IT</li>
+<li>ไม่ต้อง Restart SHARE, ปิดโปรแกรมของผู้ใช้อื่น, ลบไฟล์สำรอง หรือกู้คืนฐานข้อมูลจริงด้วยตนเอง</li>
+</ul></div>
+<div class="callout">VSS ช่วยสำรองขณะเปิดฐานข้อมูล แต่ไม่ได้รับประกันความสมบูรณ์ของทุก Transaction ที่กำลังเขียนข้อมูล ผู้ดูแล IT ต้องทดสอบไฟล์ Restore แยกจากฐานข้อมูลจริง</div>
+</section>
+<footer class="footer">GSC Help · ปรับปรุง 19 ธันวาคม 2026</footer>
+</main>
+</body>
+</html>
